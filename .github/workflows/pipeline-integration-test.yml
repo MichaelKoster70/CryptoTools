@@ -142,10 +142,11 @@ jobs:
 
       - name: 'Test: Run Test Project'
         run: |
-          dotnet test "${{ matrix.projectPath }}" `
+          dotnet test --project "${{ matrix.projectPath }}" `
             --configuration Release `
             --no-build `
-            --logger "trx;LogFileName=${{ matrix.projectName }}.trx" `
+            --report-trx `
+            --report-trx-filename "${{ matrix.projectName }}.trx" `
             --results-directory "${{ env.TestResultsPath }}"
         shell: pwsh
 
